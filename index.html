@@ -75,6 +75,18 @@
   .curio{margin-top:12px;background:var(--papel);border-left:3px solid var(--rosa);
     padding:10px 12px;border-radius:0 8px 8px 0;font-size:14px}
   .curio b{color:var(--rosa);font-weight:600}
+  .sobre{max-width:860px;margin:10px auto 36px;padding:28px clamp(18px,4vw,40px);background:var(--verde);color:#fff;
+    border-radius:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,4vw,36px);align-items:center;
+    position:relative;overflow:hidden;isolation:isolate}
+  .sobre>*:not(.ramo){position:relative}
+  .ramo{position:absolute;width:clamp(150px,26vw,230px);height:auto;color:#fff;opacity:.42;pointer-events:none;z-index:-1}
+  .ramo-a{top:-18px;right:-14px;transform:scaleY(-1)}
+  .ramo-b{bottom:-20px;left:-16px;transform:scaleX(-1) rotate(180deg) scaleY(-1);opacity:.3}
+  .sobre img{width:clamp(130px,22vw,200px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;
+    border:5px solid #fff;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+  .sobre h2{font-size:clamp(26px,4vw,34px);margin-bottom:8px}
+  .sobre p{margin:0 0 10px;color:#eef4ec;max-width:60ch}
+  @media(max-width:560px){.sobre{grid-template-columns:1fr;text-align:center;justify-items:center;margin-inline:16px}}
   footer{text-align:center;color:var(--tinta-suave);font-size:13px;padding:0 20px 40px}
   /* visualizador */
   .lb{position:fixed;inset:0;background:rgba(20,28,22,.92);display:none;align-items:center;justify-content:center;z-index:10}
@@ -117,6 +129,47 @@
   </div>
 </div>
 <main><div class="grade" id="grade"></div></main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="flor">
+      <ellipse cx="0" cy="-11" rx="5.5" ry="10"/>
+      <ellipse cx="0" cy="-11" rx="5.5" ry="10" transform="rotate(72)"/>
+      <ellipse cx="0" cy="-11" rx="5.5" ry="10" transform="rotate(144)"/>
+      <ellipse cx="0" cy="-11" rx="5.5" ry="10" transform="rotate(216)"/>
+      <ellipse cx="0" cy="-11" rx="5.5" ry="10" transform="rotate(288)"/>
+      <circle r="3.2"/>
+      <path d="M0-3.2v-5M2.6-1.8l3.6-3.2M-2.6-1.8l-3.6-3.2"/>
+    </g>
+    <path id="folha" d="M0 0C6-7 17-8 24-3C17 3 6 4 0 0ZM2 0Q12-2 21-3"/>
+    <g id="ramo" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 196C40 170 62 140 84 108S128 52 158 34"/>
+      <path d="M84 108C100 104 118 108 132 118"/>
+      <path d="M50 158C40 140 40 122 46 106"/>
+      <use href="#folha" transform="translate(30 178) rotate(-60)"/>
+      <use href="#folha" transform="translate(40 168) rotate(-140) scale(.9)"/>
+      <use href="#folha" transform="translate(66 134) rotate(-35) scale(.85)"/>
+      <use href="#folha" transform="translate(100 82) rotate(-150) scale(.8)"/>
+      <use href="#folha" transform="translate(118 64) rotate(-20) scale(.75)"/>
+      <use href="#flor" transform="translate(160 32) scale(1.25)"/>
+      <use href="#flor" transform="translate(136 120) rotate(20)"/>
+      <use href="#flor" transform="translate(46 104) rotate(-15) scale(.8)"/>
+      <path d="M138 52c4-6 10-8 14-6c-2 5-8 8-14 6Z"/>
+      <ellipse cx="108" cy="114" rx="3.5" ry="6" transform="rotate(-60 108 114)"/>
+    </g>
+  </defs>
+</svg>
+
+<section class="sobre" aria-labelledby="sobre-titulo">
+  <svg class="ramo ramo-a" viewBox="0 0 200 200" aria-hidden="true"><use href="#ramo"/></svg>
+  <svg class="ramo ramo-b" viewBox="0 0 200 200" aria-hidden="true"><use href="#ramo"/></svg>
+  <img src="fotos/tia-ana.jpg" alt="Tia Ana sorrindo, com a mão apoiada no rosto" width="220" height="220">
+  <div>
+    <h2 id="sobre-titulo">Sobre a Tia Ana</h2>
+    <p>A Tia Ana costura há muitos anos e é apaixonada por plantas. O mesmo capricho de quem escolhe o tecido e alinhava ponto por ponto ela leva para o jardim, onde cada muda ganha o seu cantinho.</p>
+    <p>Este site é uma homenagem a esse jardim, e a ela. 💚</p>
+  </div>
+</section>
 
 <footer>
   As identificações foram feitas pelas fotos. Onde aparece <b>“provável”</b> ou <b>“a confirmar”</b>, vale conferir com quem cultiva. 🌱
