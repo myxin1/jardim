@@ -89,6 +89,33 @@
   .curio{margin-top:12px;background:var(--papel);border-left:3px solid var(--rosa);
     padding:10px 12px;border-radius:0 8px 8px 0;font-size:14px}
   .curio b{color:var(--rosa);font-weight:600}
+  .desejos{max-width:1240px;margin:0 auto 48px;padding:0 16px}
+  .desejos h2{font-size:clamp(28px,4.5vw,40px);color:var(--verde);text-align:center}
+  .desejos-intro{max-width:620px;margin:8px auto 24px;text-align:center;color:var(--tinta-suave)}
+  .desejos-grade{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+  .desejo{background:#fff;border:2px dashed var(--linha);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+  .desejo-arte{position:relative;aspect-ratio:16/10;background:linear-gradient(160deg,var(--verde-claro),var(--papel-2));
+    display:flex;align-items:center;justify-content:center;color:var(--verde)}
+  .desejo-arte svg.desenho{height:78%;width:auto;opacity:.6}
+  .cadeado{position:absolute;top:10px;right:10px;display:flex;align-items:center;gap:6px;background:#fff;color:var(--tinta);
+    font-size:13px;font-weight:600;padding:5px 10px 5px 8px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+  .cadeado svg{width:16px;height:16px}
+  .desejo .corpo{display:flex;flex-direction:column;flex:1}
+  .desejo h3{font-family:Georgia,serif;font-weight:normal;font-size:22px;color:var(--verde)}
+  .desejo .porque{font-size:15px;color:var(--tinta);margin:8px 0 14px}
+  .consegui{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:12px;
+    background:#1f8f4e;color:#fff;font-weight:700;font-size:16px;text-decoration:none}
+  .consegui{cursor:pointer;padding:0 14px;text-align:center}
+  .consegui:hover{background:#18763f}
+  .consegui:focus-within{outline:3px solid var(--rosa);outline-offset:2px}
+  .consegui svg{width:22px;height:22px;flex:none}
+  .consegui.ocupado{opacity:.6;pointer-events:none}
+  .aviso{margin:8px 0 0;font-size:14px;min-height:1.2em;color:var(--tinta-suave)}
+  .aviso.ok{color:#1f6b3b;font-weight:600}
+  .aviso.erro{color:#a3263f;font-weight:600}
+  .desejo.recebida{border-style:solid;border-color:#9cc8a8}
+  .desejo.recebida .cadeado{background:#1f8f4e;color:#fff}
+  .desejo.recebida .consegui{background:#fff;color:#1f6b3b;border:1px solid #1f8f4e}
   .sobre{max-width:860px;margin:10px auto 36px;padding:28px clamp(18px,4vw,40px);background:var(--verde);color:#fff;
     border-radius:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,4vw,36px);align-items:center;
     position:relative;overflow:hidden;isolation:isolate}
@@ -171,6 +198,12 @@
 </div>
 </div>
 <main><div class="grade" id="grade"></div></main>
+
+<section class="desejos" aria-labelledby="desejos-titulo">
+  <h2 id="desejos-titulo">Próximas moradoras do jardim</h2>
+  <p class="desejos-intro">Seis plantas que combinam com o jardim da Tia Ana e ainda estão esperando a vez delas. Conseguiu uma? Toque em <b>“Consegui! Enviar foto”</b>, tire ou escolha a foto, e pronto. A planta entra no site logo depois!</p>
+  <div class="desejos-grade" id="desejos"></div>
+</section>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -432,6 +465,84 @@ FOTOS.forEach((foto, i) => {
     </div>`;
   grade.appendChild(card);
 });
+
+/* ===== Próximas moradoras (bloqueadas até a Tia Ana conseguir) ===== */
+const DESEJOS = [
+  {id:"orquidea", nome:"Orquídea", cient:"Cattleya sp.", desenho:"flor",
+   porque:"Vive presa em troncos, igual às bromélias que a Tia Ana já tem. É a orquídea das flores grandes e perfumadas."},
+  {id:"begonia", nome:"Begônia-maculata", cient:"Begonia maculata", desenho:"folha",
+   porque:"Folhas com bolinhas prateadas e o avesso vermelho. Adora a meia-sombra úmida do jardim."},
+  {id:"costela", nome:"Costela-de-adão", cient:"Monstera deliciosa", desenho:"folha",
+   porque:"Folhas enormes e recortadas, perfeitas para os cantos de sombra. Fica linda perto dos antúrios."},
+  {id:"calathea", nome:"Calathea", cient:"Goeppertia sp.", desenho:"folha",
+   porque:"A “planta-que-reza”: as folhas se fecham à noite. Gosta de sombra e de ar úmido."},
+  {id:"azaleia", nome:"Azaleia", cient:"Rhododendron simsii", desenho:"flor",
+   porque:"Floresce no inverno e gosta de terra ácida, a mesma que deixa as hortênsias azuis."},
+  {id:"camelia", nome:"Camélia", cient:"Camellia japonica", desenho:"flor",
+   porque:"Flores de inverno que parecem de cera. É prima da planta do chá e vive muitos e muitos anos."}
+];
+const ICO_CADEADO = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`;
+const ICO_CAMERA = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>`;
+const desejosEl = document.getElementById("desejos");
+desejosEl.innerHTML = DESEJOS.map(d => {
+  const arte = d.desenho === "flor"
+    ? `<svg class="desenho" viewBox="-30 -30 60 60" fill="none" stroke="currentColor" stroke-width="1.3"><use href="#flor" transform="translate(0 2) scale(1.15)"/></svg>`
+    : `<svg class="desenho" viewBox="-30 -30 60 60" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M0 28C0 12 1-4 4-22"/><use href="#folha" transform="translate(1 14) rotate(-160)"/><use href="#folha" transform="translate(1 6) rotate(-25)"/><use href="#folha" transform="translate(2 -6) rotate(-150) scale(.85)"/><use href="#folha" transform="translate(3 -14) rotate(-40) scale(.75)"/></svg>`;
+  return `<article class="desejo" data-id="${d.id}">
+    <div class="desejo-arte">${arte}<span class="cadeado">${ICO_CADEADO}<span class="estado">Ainda não chegou</span></span></div>
+    <div class="corpo">
+      <h3>${esc(d.nome)}</h3>
+      <div class="cient">${esc(d.cient)}</div>
+      <p class="porque">${esc(d.porque)}</p>
+      <label class="consegui">${ICO_CAMERA}<span class="rotulo">Consegui! Enviar foto</span>
+        <input type="file" accept="image/*" id="foto-${d.id}" hidden>
+      </label>
+      <p class="aviso" role="status" aria-live="polite"></p>
+    </div>
+  </article>`;
+}).join("");
+
+/* marca o card como "foto recebida" */
+function marcarRecebida(card){
+  card.classList.add("recebida");
+  card.querySelector(".estado").textContent = "Foto recebida";
+  card.querySelector(".rotulo").textContent = "Enviar outra foto";
+}
+
+/* diminui a foto no próprio celular antes de enviar (fica rápida e leve) */
+async function prepararFoto(arquivo){
+  const url = URL.createObjectURL(arquivo);
+  try {
+    const img = await new Promise((ok, erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = erro; i.src = url; });
+    const max = 1600, escala = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement("canvas");
+    c.width = Math.round(img.naturalWidth * escala); c.height = Math.round(img.naturalHeight * escala);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    return c.toDataURL("image/jpeg", 0.85);
+  } finally { URL.revokeObjectURL(url); }
+}
+
+desejosEl.addEventListener("change", async e => {
+  const input = e.target.closest('input[type="file"]'); if (!input || !input.files[0]) return;
+  const card = input.closest(".desejo"), aviso = card.querySelector(".aviso"), botao = card.querySelector(".consegui");
+  botao.classList.add("ocupado"); aviso.className = "aviso"; aviso.textContent = "Enviando a foto…";
+  try {
+    const imagem = await prepararFoto(input.files[0]);
+    const r = await fetch("/api/enviar", {method:"POST", headers:{"content-type":"application/json"},
+      body: JSON.stringify({id: card.dataset.id, imagem})});
+    const resp = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(resp.erro || "Não deu certo.");
+    marcarRecebida(card);
+    aviso.classList.add("ok"); aviso.textContent = "Foto enviada! 💚 Logo ela aparece no jardim.";
+  } catch (err) {
+    aviso.classList.add("erro"); aviso.textContent = (err.message || "Não deu certo.") + " Tente de novo, por favor.";
+  } finally { botao.classList.remove("ocupado"); input.value = ""; }
+});
+
+/* ao abrir o site, mostra quais já receberam foto */
+fetch("/api/enviar").then(r => r.ok ? r.json() : {recebidas:[]}).then(({recebidas = []}) => {
+  recebidas.forEach(id => { const c = desejosEl.querySelector(`.desejo[data-id="${id}"]`); if (c) marcarRecebida(c); });
+}).catch(() => {});
 
 /* ===== Filtros ===== */
 const nav = document.querySelector(".filtros");
