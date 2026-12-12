@@ -43,12 +43,15 @@
   .grade[data-c="3"],.grade[data-c="4"]{gap:clamp(8px,1.6vw,22px)}
   .card{background:#fff;border-radius:14px;box-shadow:var(--sombra);overflow:hidden;
     border:1px solid #ece6d6;display:flex;flex-direction:column;container-type:inline-size}
-  /* card estreito (3-4 por linha no celular): mostra só foto e nome */
+  .ver{display:none;margin-top:8px;width:100%;min-height:40px;border:0;border-radius:10px;
+    background:var(--verde);color:#fff;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+  /* card estreito (2-4 por linha no celular): foto, nome e botão que abre o painel com tudo */
   @container (max-width:230px){
     .card .corpo{padding:8px 10px 10px}
     .card .nome{font-size:15px;line-height:1.2;hyphens:auto;overflow-wrap:anywhere}
     .card .cient{font-size:12px;overflow-wrap:anywhere}
     .card .selo,.card .legenda,.card details,.card .curio{display:none}
+    .card .ver{display:block}
   }
   .grade[data-c="1"]{max-width:640px;margin:0 auto}
   .card[hidden]{display:none}
@@ -64,11 +67,12 @@
   .selo.provavel{background:#fbefd9;color:#8a5a12}
   .selo.duvida{background:#f6e1e8;color:var(--rosa)}
   .legenda{font-size:14px;color:var(--tinta-suave);margin:10px 0 0}
-  details{margin-top:14px;border-top:1px dashed var(--linha);padding-top:10px}
-  summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--verde);list-style:none}
+  details{margin-top:14px}
+  summary{cursor:pointer;font-weight:600;font-size:15px;color:var(--verde);list-style:none;
+    background:var(--verde-claro);border-radius:10px;padding:10px 14px;min-height:44px;display:flex;align-items:center;justify-content:space-between}
   summary::-webkit-details-marker{display:none}
-  summary::before{content:"＋ "}
-  details[open] summary::before{content:"－ "}
+  summary::after{content:"＋";font-size:18px}
+  details[open] summary::after{content:"－"}
   .dicas{list-style:none;padding:0;margin:10px 0 0;font-size:14px}
   .dicas li{display:flex;gap:8px;padding:4px 0}
   .dicas li span:first-child{flex:none;width:20px;text-align:center}
@@ -92,23 +96,44 @@
     .ramo-b{width:120px;opacity:.55}}
   footer{text-align:center;color:var(--tinta-suave);font-size:13px;padding:0 20px 40px}
   /* visualizador */
-  .lb{position:fixed;inset:0;background:rgba(20,28,22,.92);display:none;align-items:center;justify-content:center;z-index:10}
-  .lb.aberto{display:flex}
-  .lb img{max-width:92vw;max-height:84vh;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
-  .lb .titulo{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#fff;font-family:Georgia,serif;font-size:18px;padding:0 20px}
-  .lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;
-    width:48px;height:48px;border-radius:50%;font-size:24px;cursor:pointer}
-  .lb button:hover{background:rgba(255,255,255,.25)}
-  .lb .fechar{top:16px;right:16px}
-  .lb .ant{left:16px;top:50%;transform:translateY(-50%)}
-  .lb .prox{right:16px;top:50%;transform:translateY(-50%)}
+  .lb{position:fixed;inset:0;background:rgba(20,28,22,.88);display:none;z-index:10;padding:16px;overflow-y:auto}
+  .lb.aberto{display:flex;align-items:center;justify-content:center}
+  .lb-caixa{position:relative;background:#fff;color:var(--tinta);border-radius:18px;width:100%;max-width:1000px;
+    display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);overflow:hidden;max-height:calc(100dvh - 32px);
+    box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .lb-foto{background:#1d241f;display:flex;align-items:center;justify-content:center;min-height:0}
+  .lb-foto img{display:block;width:100%;height:100%;max-height:calc(100dvh - 32px);object-fit:contain}
+  .lb-info{padding:24px 26px 0;overflow-y:auto;display:flex;flex-direction:column}
+  .lb-info .nome{font-size:28px;padding-right:44px}
+  .lb-info .cient{font-size:15px;color:#4a574c}
+  .lb-info .legenda{font-size:16px;color:var(--tinta);margin-top:12px}
+  .lb-info h3{font-family:inherit;font-size:16px;font-weight:700;color:var(--verde);margin:18px 0 4px}
+  .lb-info .dicas{font-size:15px;margin:0}
+  .lb-info .dicas li{padding:6px 0;border-bottom:1px solid #eee7d8}
+  .lb-info .curio{font-size:15px;color:var(--tinta);margin-top:16px}
+  .lb-nav{position:sticky;bottom:0;background:#fff;display:flex;gap:10px;padding:14px 0 20px;margin-top:auto}
+  .lb-nav button{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--verde);background:#fff;
+    color:var(--verde);font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+  .lb-nav .prox{background:var(--verde);color:#fff}
+  .lb .fechar{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;
+    background:#fff;color:var(--tinta);font-size:20px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+  .lb button:focus-visible{outline:3px solid var(--rosa);outline-offset:2px}
+  @media(max-width:720px){
+    .lb{padding:0;display:none}
+    .lb.aberto{display:block}
+    .lb-caixa{grid-template-columns:1fr;border-radius:0;max-height:none;min-height:100%;overflow:visible;box-shadow:none}
+    .lb-foto img{max-height:58vh;height:auto}
+    .lb-info{padding:18px 18px 0;overflow:visible}
+    .lb-info .nome{font-size:26px;padding-right:0}
+    .lb .fechar{position:fixed}
+  }
 </style>
 </head>
 <body>
 <header>
   <div class="folha" aria-hidden="true">🌿</div>
   <h1 id="titulo-site">O Jardim da Tia Ana</h1>
-  <p>Um passeio pelas plantas do jardim, com o nome de cada uma, dicas de cuidado e curiosidades. Toque na foto para ampliar.</p>
+  <p>Um passeio pelas plantas do jardim, com o nome de cada uma, dicas de cuidado e curiosidades. Toque na foto para ver tudo sobre a planta.</p>
 </header>
 
 <nav class="filtros" aria-label="Filtrar plantas"></nav>
@@ -199,12 +224,18 @@
   As identificações foram feitas pelas fotos. Onde aparece <b>“provável”</b> ou <b>“a confirmar”</b>, vale conferir com quem cultiva. 🌱
 </footer>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada">
-  <button class="fechar" aria-label="Fechar">✕</button>
-  <button class="ant" aria-label="Foto anterior">‹</button>
-  <img alt="">
-  <button class="prox" aria-label="Próxima foto">›</button>
-  <div class="titulo"></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lb-nome">
+  <div class="lb-caixa">
+    <button class="fechar" aria-label="Fechar">✕</button>
+    <div class="lb-foto"><img alt=""></div>
+    <div class="lb-info">
+      <div id="lb-conteudo"></div>
+      <div class="lb-nav">
+        <button class="ant">‹ Anterior</button>
+        <button class="prox">Próxima ›</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -383,6 +414,7 @@ FOTOS.forEach((foto, i) => {
         </ul>
       </details>
       <div class="curio"><b>Curiosidade:</b> ${esc(p.curiosidade)}</div>
+      <button class="ver" data-i="${i}">Ver dicas</button>
     </div>`;
   grade.appendChild(card);
 });
@@ -434,19 +466,38 @@ ordemSel.onchange = () => { ordenar(ordemSel.value); salvar(); };
 colBtns.forEach(b => b.onclick = () => { colunas(b.dataset.c); salvar(); });
 
 /* ===== Visualizador de fotos ===== */
-const lb = document.getElementById("lb"), lbImg = lb.querySelector("img"), lbTit = lb.querySelector(".titulo");
+const lb = document.getElementById("lb"), lbImg = lb.querySelector(".lb-foto img"), lbConteudo = document.getElementById("lb-conteudo");
 let atual = 0;
 const visiveis = () => [...grade.querySelectorAll(".card:not([hidden]) .foto")].map(b => +b.dataset.i);
-function abrir(i){ atual = i; const f = FOTOS[i];
-  lbImg.src = "fotos/" + f.f; lbImg.alt = PLANTAS[f.p].nome; lbTit.textContent = PLANTAS[f.p].nome + " · " + f.leg;
-  lb.classList.add("aberto"); lb.querySelector(".fechar").focus(); }
-function fechar(){ lb.classList.remove("aberto"); grade.querySelector(`.foto[data-i="${atual}"]`)?.focus(); }
+function abrir(i){ atual = i; const f = FOTOS[i], p = PLANTAS[f.p];
+  lbImg.src = "fotos/" + f.f; lbImg.alt = p.nome + ". " + f.leg;
+  lbConteudo.innerHTML = `
+    <h2 class="nome" id="lb-nome">${esc(p.nome)}</h2>
+    <div class="cient">${esc(p.cient)}</div>
+    <span class="selo ${p.certeza}">${SELOS[p.certeza]}</span>
+    <p class="legenda">${esc(f.leg)}</p>
+    <h3>Dicas de cuidado</h3>
+    <ul class="dicas">
+      ${Object.entries(p.dicas).map(([k,v]) => `<li><span aria-hidden="true">${ICONES[k][0]}</span><span><b>${ICONES[k][1]}:</b> ${esc(v)}</span></li>`).join("")}
+    </ul>
+    <div class="curio"><b>Curiosidade:</b> ${esc(p.curiosidade)}</div>`;
+  lb.scrollTop = 0; lb.querySelector(".lb-info").scrollTop = 0;
+  if (!lb.classList.contains("aberto")) { lb.classList.add("aberto"); document.body.style.overflow = "hidden"; lb.querySelector(".fechar").focus(); }
+}
+function fechar(){ lb.classList.remove("aberto"); document.body.style.overflow = ""; grade.querySelector(`.foto[data-i="${atual}"]`)?.focus(); }
 function andar(d){ const v = visiveis(); abrir(v[(v.indexOf(atual) + d + v.length) % v.length]); }
-grade.addEventListener("click", e => { const b = e.target.closest(".foto"); if (b) abrir(+b.dataset.i); });
+grade.addEventListener("click", e => { const b = e.target.closest(".foto, .ver"); if (b) abrir(+b.dataset.i); });
 lb.querySelector(".fechar").onclick = fechar;
-lb.querySelector(".ant").onclick = () => andar(-1);
-lb.querySelector(".prox").onclick = () => andar(1);
+lb.querySelector(".lb-nav .ant").onclick = () => andar(-1);
+lb.querySelector(".lb-nav .prox").onclick = () => andar(1);
 lb.addEventListener("click", e => { if (e.target === lb) fechar(); });
+/* arrastar a foto para o lado troca de planta */
+let x0 = null;
+lb.querySelector(".lb-foto").addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, {passive:true});
+lb.querySelector(".lb-foto").addEventListener("touchend", e => {
+  if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
+  if (Math.abs(dx) > 50) andar(dx < 0 ? 1 : -1);
+});
 document.addEventListener("keydown", e => {
   if (!lb.classList.contains("aberto")) return;
   if (e.key === "Escape") fechar();
