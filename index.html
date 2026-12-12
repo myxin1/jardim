@@ -79,14 +79,17 @@
     border-radius:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,4vw,36px);align-items:center;
     position:relative;overflow:hidden;isolation:isolate}
   .sobre>*:not(.ramo){position:relative}
-  .ramo{position:absolute;width:clamp(150px,26vw,230px);height:auto;color:#fff;opacity:.42;pointer-events:none;z-index:-1}
+  .ramo{position:absolute;width:clamp(170px,30vw,260px);height:auto;color:#f3d9e2;opacity:.85;pointer-events:none;z-index:-1}
   .ramo-a{top:-18px;right:-14px;transform:scaleY(-1)}
-  .ramo-b{bottom:-20px;left:-16px;transform:scaleX(-1) rotate(180deg) scaleY(-1);opacity:.3}
+  .ramo-b{bottom:-20px;left:-16px;transform:scaleX(-1) rotate(180deg) scaleY(-1);opacity:.7}
+  .guirlanda{display:block;width:min(560px,92%);height:auto;margin:6px auto 14px;color:var(--verde)}
+  .guirlanda .fl{color:var(--rosa)}
   .sobre img{width:clamp(130px,22vw,200px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;
     border:5px solid #fff;box-shadow:0 6px 20px rgba(0,0,0,.18)}
   .sobre h2{font-size:clamp(26px,4vw,34px);margin-bottom:8px}
   .sobre p{margin:0 0 10px;color:#eef4ec;max-width:60ch}
-  @media(max-width:560px){.sobre{grid-template-columns:1fr;text-align:center;justify-items:center;margin-inline:16px}}
+  @media(max-width:560px){.sobre{grid-template-columns:1fr;text-align:center;justify-items:center;margin-inline:16px;padding-bottom:64px}
+    .ramo-b{width:120px;opacity:.55}}
   footer{text-align:center;color:var(--tinta-suave);font-size:13px;padding:0 20px 40px}
   /* visualizador */
   .lb{position:fixed;inset:0;background:rgba(20,28,22,.92);display:none;align-items:center;justify-content:center;z-index:10}
@@ -142,7 +145,7 @@
       <path d="M0-3.2v-5M2.6-1.8l3.6-3.2M-2.6-1.8l-3.6-3.2"/>
     </g>
     <path id="folha" d="M0 0C6-7 17-8 24-3C17 3 6 4 0 0ZM2 0Q12-2 21-3"/>
-    <g id="ramo" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+    <g id="ramo" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <path d="M8 196C40 170 62 140 84 108S128 52 158 34"/>
       <path d="M84 108C100 104 118 108 132 118"/>
       <path d="M50 158C40 140 40 122 46 106"/>
@@ -172,6 +175,27 @@
 </section>
 
 <footer>
+  <svg class="guirlanda" viewBox="0 0 560 70" aria-hidden="true">
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 40C60 20 100 58 150 40S240 18 280 36S370 58 410 40S500 20 550 38"/>
+      <use href="#folha" transform="translate(45 31) rotate(-150) scale(.9)"/>
+      <use href="#folha" transform="translate(75 36) rotate(20) scale(.85)"/>
+      <use href="#folha" transform="translate(120 48) rotate(-170) scale(.8)"/>
+      <use href="#folha" transform="translate(190 30) rotate(-30) scale(.85)"/>
+      <use href="#folha" transform="translate(240 26) rotate(160) scale(.8)"/>
+      <use href="#folha" transform="translate(320 46) rotate(-20) scale(.85)"/>
+      <use href="#folha" transform="translate(370 52) rotate(170) scale(.8)"/>
+      <use href="#folha" transform="translate(440 34) rotate(-160) scale(.85)"/>
+      <use href="#folha" transform="translate(495 30) rotate(15) scale(.8)"/>
+      <g class="fl">
+        <use href="#flor" transform="translate(100 40) scale(.95)"/>
+        <use href="#flor" transform="translate(280 36) scale(1.2)"/>
+        <use href="#flor" transform="translate(460 32) rotate(18) scale(.95)"/>
+        <use href="#flor" transform="translate(190 46) rotate(30) scale(.6)"/>
+        <use href="#flor" transform="translate(370 30) rotate(-20) scale(.6)"/>
+      </g>
+    </g>
+  </svg>
   As identificações foram feitas pelas fotos. Onde aparece <b>“provável”</b> ou <b>“a confirmar”</b>, vale conferir com quem cultiva. 🌱
 </footer>
 
